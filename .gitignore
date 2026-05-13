@@ -1,0 +1,33 @@
+## Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.cache
+
+## Build output
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]uild/
+build/
+
+## NuGet
+packages/
+*.nupkg
+*.snupkg
+
+## ReSharper / Rider
+_ReSharper*/
+*.[Rr]e[Ss]harper
+.idea/
+
+## Logs
+*.log
+
+## OS
+.DS_Store
+Thumbs.db
