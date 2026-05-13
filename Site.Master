@@ -1,0 +1,70 @@
+<%@ Master Language="C#" AutoEventWireup="true"
+    CodeBehind="Site.Master.cs" Inherits="QuickCourt.SiteMaster" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuickCourt</title>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+               background: #0d1117; color: #c9d1d9; }
+        nav {
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 14px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        nav .brand { color: #1db954; font-size: 1.4rem; font-weight: 700;
+                     text-decoration: none; letter-spacing: 1px; }
+        nav .nav-links { display: flex; gap: 24px; align-items: center; }
+        nav .nav-links a { color: #8b949e; text-decoration: none; font-size: 0.9rem;
+                           transition: color 0.2s; }
+        nav .nav-links a:hover { color: #c9d1d9; }
+        nav .nav-links .btn-nav {
+            background: #1db954; color: #000; padding: 7px 18px;
+            border-radius: 6px; font-weight: 600; font-size: 0.875rem;
+        }
+        nav .nav-links .btn-nav:hover { background: #1ed760; }
+        footer {
+            background: #161b22;
+            border-top: 1px solid #30363d;
+            text-align: center;
+            padding: 20px;
+            color: #8b949e;
+            font-size: 0.8rem;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+    <form id="MainForm" runat="server">
+        <nav>
+            <a class="brand" href="/">QUICKCOURT</a>
+            <div class="nav-links">
+                <a href="/frontend/ArenaSync_v2_Final__1_.html">App</a>
+                <% if (Session["user_id"] != null) { %>
+                    <span style="color:#8b949e;font-size:0.9rem">
+                        Hi, <%=Session["name"]%>
+                    </span>
+                    <a href="/Logout.aspx">Sign Out</a>
+                <% } else { %>
+                    <a href="/Login.aspx">Sign In</a>
+                    <a class="btn-nav" href="/Signup.aspx">Sign Up</a>
+                <% } %>
+            </div>
+        </nav>
+
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+
+        <footer>
+            &copy; <%=DateTime.Now.Year %> QuickCourt &mdash;
+            Muhammad Saad &bull; Sajjad Abbas &bull; Shahzaib Shoaib
+        </footer>
+    </form>
+</body>
+</html>

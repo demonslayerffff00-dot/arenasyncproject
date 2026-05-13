@@ -1,0 +1,131 @@
+================================================================
+  QuickCourt — Assembly Instructions
+  (Everything has been generated — just follow these steps)
+================================================================
+
+STEP 1 — Create the Visual Studio project  (~2 min)
+───────────────────────────────────────────────────
+1. Open Visual Studio 2019 or 2022.
+2. File → New → Project
+3. Search: "ASP.NET Web Application (.NET Framework)"
+4. Name: QuickCourt  |  Framework: .NET 4.7.2
+5. Click Create → select "Web Forms" template → Create.
+
+
+STEP 2 — Copy all generated files into the project  (~5 min)
+─────────────────────────────────────────────────────────────
+Replace / add files from the outputs folder:
+
+  Web.config           → project root (REPLACE the existing one)
+  Site.Master          → project root
+  Site.Master.cs       → project root
+  Login.aspx           → project root
+  Login.aspx.cs        → project root
+  Signup.aspx          → project root
+  Signup.aspx.cs       → project root
+  Logout.aspx          → project root
+  Logout.aspx.cs       → project root
+
+  DAL/DAL.cs           → create folder "DAL", add file
+
+  api/ folder          → create folder "api", add all .ashx files:
+    auth.ashx
+    courts.ashx
+    court-detail.ashx
+    book.ashx
+    leaderboard.ashx
+    bookings.ashx
+    challenges.ashx
+    teams.ashx
+    profile.ashx
+    notifications.ashx
+
+  Player/Profile.aspx       → create folder "Player", add both files
+  Player/Profile.aspx.cs
+  Owner/Dashboard.aspx      → create folder "Owner", add both files
+  Owner/Dashboard.aspx.cs
+  Admin/Dashboard.aspx      → create folder "Admin", add both files
+  Admin/Dashboard.aspx.cs
+
+  frontend/                 → create folder "frontend"
+    → Right-click → Add → Existing Item → browse to your
+      ArenaSync_v2_Final__1_.html → Add
+
+
+STEP 3 — Run the SQL scripts in SSMS  (~3 min)
+──────────────────────────────────────────────
+1. Open SSMS → connect to .\SQLEXPRESS
+2. Open and run: Final_Backend.sql  (creates the database)
+3. Open and run: fix_passwords.sql  (hashes the seed passwords)
+4. Verify: SELECT * FROM Users; should show rows with 64-char passwords
+
+
+STEP 4 — Build  (~1 min)
+────────────────────────
+Ctrl+Shift+B → Build Solution
+Output should show: "0 Error(s)"
+
+If you see "namespace QuickCourt.DAL not found":
+  → Check DAL.cs is in the DAL/ folder and the namespace matches.
+
+If you see "Could not load type 'QuickCourt.Login'":
+  → In Login.aspx, verify: Inherits="QuickCourt.Login"
+  → In Login.aspx.cs, verify: namespace QuickCourt { public partial class Login ...
+
+
+STEP 5 — Run and test  (~5 min)
+────────────────────────────────
+F5 → browser opens.
+
+Test 1 — Validators:
+  Go to /Login.aspx → Submit empty → red messages appear (no page flash).
+  Enter "bademail" → email validator fires.
+
+Test 2 — Wrong credentials:
+  Enter any email + wrong password → "Invalid email or password."
+
+Test 3 — Correct login:
+  Email:    saad@arenasync.pk
+  Password: Pass123!
+  → Should redirect to /Player/Profile.aspx
+  → Page shows: "Welcome back, Muhammad Saad!"
+
+Test 4 — Signup:
+  Go to /Signup.aspx → mismatched passwords → CompareValidator fires.
+  Fill all fields correctly → "Account created!"
+
+Test 5 — Frontend:
+  Go to /frontend/ArenaSync_v2_Final__1_.html
+  → React app loads (all 10 pages, demo data)
+
+Test 6 — API (after step 4 works):
+  Visit: http://localhost:PORT/api/courts.ashx
+  → Should return a JSON array (may be [] if no courts match today's day)
+
+  Visit: http://localhost:PORT/api/leaderboard.ashx
+  → Should return { "teams": [...], "players": [...] }
+
+
+STEP 6 — Fix Web.config server name (if needed)
+─────────────────────────────────────────────────
+If you get a SQL connection error:
+  Open Web.config → find: Data Source=.\SQLEXPRESS
+  Replace with whatever server name you used in SSMS
+  (e.g. "localhost", "DESKTOP-XYZ\SQLEXPRESS", etc.)
+
+
+================================================================
+  EVALUATION DAY QUICK CHECKLIST
+================================================================
+□ SQL Server running (services.msc)
+□ SSMS: 21 tables, 7 views, 10 SPs, 4 triggers visible
+□ Login.aspx validators fire client-side (empty submit = no flash)
+□ Login with saad@arenasync.pk / Pass123! → Profile page
+□ Session["name"] visible on Profile page
+□ Signup duplicate email → error message
+□ ArenaSync.html loads (all 10 pages navigate)
+□ /api/courts.ashx returns JSON
+□ /api/leaderboard.ashx returns JSON
+□ EXEC sp_CreateBooking twice same slot → DOUBLE_BOOKING error
+□ EXEC sp_IssueChallenge → SELECT * FROM Notifications shows entry
+================================================================
